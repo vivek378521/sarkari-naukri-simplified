@@ -145,6 +145,19 @@
     </div>
   </section>
 
+  <section class="section section-alt" id="age-check">
+    <div class="container">
+      <div class="section-header"><p class="eyebrow">Age check</p><h2>Check your age against the RBI limit</h2><p>Enter your date of birth to check the standard age requirement on 1 December 2026. Your date stays in your browser.</p></div>
+      <form id="age-form" class="card">
+        <label for="birth-date"><strong>Date of birth</strong></label>
+        <input id="birth-date" type="date" required min="1900-01-01" max="2026-12-01">
+        <button class="btn btn-primary" type="submit">Check age</button>
+        <p id="age-result" role="status" aria-live="polite"></p>
+        <p>Standard range: born from 2 December 1998 to 1 December 2005, inclusive. Age relaxations may apply; see the official notice. This checks age only, not education or other eligibility conditions.</p>
+      </form>
+    </div>
+  </section>
+
   <section class="section section-alt" id="vacancies">
     <div class="container">
       <div class="section-header">
@@ -330,6 +343,19 @@
   </footer>
 
   <script>
+    document.getElementById('age-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var dob = document.getElementById('birth-date').value;
+      var result = document.getElementById('age-result');
+      if (!dob) { result.textContent = 'Please enter your date of birth.'; return; }
+      if (dob >= '1998-12-02' && dob <= '2005-12-01') {
+        result.textContent = 'You meet the standard age requirement. Check the other eligibility conditions before applying.';
+      } else if (dob < '1998-12-02') {
+        result.textContent = 'You are above the standard age limit. You may still qualify for an age relaxation; check the official notice.';
+      } else {
+        result.textContent = 'You are below the minimum age requirement on 1 December 2026.';
+      }
+    });
     (function () {
       var boxes = Array.prototype.slice.call(document.querySelectorAll('.check-item input[type="checkbox"]'));
       var totalEl = document.getElementById('progress-total');
