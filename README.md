@@ -2,8 +2,6 @@
 
 Simple, applicant-friendly guides to government job notifications — key dates, eligibility, and an application checklist, without the clutter.
 
-**Live site:** https://vivek378521.github.io/sarkari-naukri-simplified/
-
 ## What's here
 
 - `index.html` — homepage listing all openings
